@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחולל תוכן מוצר</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Heebo', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .copy-btn { transition: all 0.2s ease; }
+    .copy-btn:active { transform: scale(0.95); }
+    .output-section { animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    textarea:focus, input:focus { outline: none; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25); }
+    .badge { background: linear-gradient(135deg, #667eea, #764ba2); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+
+  <!-- Header -->
+  <div class="gradient-bg text-white py-12 px-4 text-center shadow-lg">
+    <div class="max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-1 text-sm font-medium mb-4">
+        <span>✨</span>
+        <span>כלי AI לשיווק מוצרים</span>
+      </div>
+      <h1 class="text-4xl font-extrabold mb-3 tracking-tight">מחולל תוכן מוצר</h1>
+      <p class="text-white/80 text-lg font-light">הכנס פרטי המוצר וקבל תיאור מקצועי, תגי SEO וכיתוב לרשתות חברתיות — בשניות</p>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-6">
+
+    <!-- Input Card -->
+    <div class="bg-white rounded-2xl shadow-md p-8 card-hover">
+      <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+        <span class="badge text-white rounded-full w-7 h-7 flex items-center justify-center text-sm font-bold">1</span>
+        פרטי המוצר
+      </h2>
+
+      <div class="space-y-5">
+        <!-- Product Name -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-2">שם המוצר <span class="text-purple-500">*</span></label>
+          <input
+            id="productName"
+            type="text"
+            placeholder="לדוגמה: אוזניות בלוטות' פרמיום X200"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 bg-gray-50 focus:bg-white transition"
+          />
+        </div>
+
+        <!-- Features -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-2">3 תכונות מפתח <span class="text-purple-500">*</span></label>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-purple-400 font-bold text-sm w-5 text-center">1</span>
+              <input id="feature1" type="text" placeholder="לדוגמה: ביטול רעש אקטיבי" class="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 bg-gray-50 focus:bg-white transition" />
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-purple-400 font-bold text-sm w-5 text-center">2</span>
+              <input id="feature2" type="text" placeholder="לדוגמה: 30 שעות סוללה" class="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 bg-gray-50 focus:bg-white transition" />
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-purple-400 font-bold text-sm w-5 text-center">3</span>
+              <input id="feature3" type="text" placeholder="לדוגמה: עמידות למים IP67" class="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 bg-gray-50 focus:bg-white transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Category (optional) -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-2">קטגוריית מוצר <span class="text-gray-400 font-normal">(אופציונלי)</span></label>
+          <select id="category" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-800 bg-gray-50 focus:bg-white transition">
+            <option value="">בחר קטגוריה...</option>
+            <option value="אלקטרוניקה">אלקטרוניקה וגאדג'טים</option>
+            <option value="אופנה">אופנה וביגוד</option>
+            <option value="בית">בית ועיצוב</option>
+            <option value="ספורט">ספורט וכושר</option>
+            <option value="יופי">יופי וטיפוח</option>
+            <option value="מזון">מזון ומשקאות</option>
+            <option value="ילדים">צעצועים וילדים</option>
+            <option value="תוכנה">תוכנה ואפליקציות</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button
+        id="generateBtn"
+        onclick="generateContent()"
+        class="mt-7 w-full gradient-bg text-white font-bold py-4 rounded-xl text-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-purple-200"
+      >
+        <span id="btnIcon">⚡</span>
+        <span id="btnText">צור תוכן שיווקי</span>
+      </button>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMsg" class="hidden bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm font-medium"></div>
+
+    <!-- Output Sections -->
+    <div id="outputArea" class="hidden space-y-5 output-section">
+
+      <!-- Product Description -->
+      <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+            <span class="text-2xl">📝</span> תיאור מוצר מקצועי
+          </h3>
+          <button onclick="copyText('descOutput')" class="copy-btn text-xs font-semibold text-purple-600 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg flex items-center gap-1">
+            <span>📋</span> העתק
+          </button>
+        </div>
+        <div id="descOutput" class="text-gray-700 leading-relaxed text-sm bg-gray-50 rounded-xl p-4 whitespace-pre-line"></div>
+      </div>
+
+      <!-- SEO Meta Tags -->
+      <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+            <span class="text-2xl">🔍</span> תגי SEO
+          </h3>
+          <button onclick="copyText('seoOutput')" class="copy-btn text-xs font-semibold text-purple-600 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg flex items-center gap-1">
+            <span>📋</span> העתק
+          </button>
+        </div>
+        <div id="seoOutput" class="text-gray-700 text-sm bg-gray-50 rounded-xl p-4 font-mono whitespace-pre-wrap break-all leading-relaxed"></div>
+      </div>
+
+      <!-- Social Media Caption -->
+      <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+            <span class="text-2xl">📱</span> כיתוב לרשתות חברתיות
+          </h3>
+          <button onclick="copyText('socialOutput')" class="copy-btn text-xs font-semibold text-purple-600 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg flex items-center gap-1">
+            <span>📋</span> העתק
+          </button>
+        </div>
+        <div id="socialOutput" class="text-gray-700 leading-relaxed text-sm bg-gray-50 rounded-xl p-4 whitespace-pre-line"></div>
+      </div>
+
+      <!-- Reset Button -->
+      <button onclick="resetForm()" class="w-full border-2 border-gray-200 text-gray-500 font-semibold py-3 rounded-xl hover:border-purple-300 hover:text-purple-600 transition-all text-sm">
+        🔄 התחל מחדש
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-400 text-xs py-8">
+    מחולל תוכן שיווקי · נבנה עם HTML + Tailwind CSS
+  </footer>
+
+  <script>
+    function generateContent() {
+      const name = document.getElementById('productName').value.trim();
+      const f1   = document.getElementById('feature1').value.trim();
+      const f2   = document.getElementById('feature2').value.trim();
+      const f3   = document.getElementById('feature3').value.trim();
+      const cat  = document.getElementById('category').value;
+      const err  = document.getElementById('errorMsg');
+
+      // Validation
+      err.classList.add('hidden');
+      if (!name) { showError('נא להזין שם מוצר.'); return; }
+      if (!f1 || !f2 || !f3) { showError('נא למלא את כל 3 תכונות המפתח.'); return; }
+
+      // Loading state
+      const btn = document.getElementById('generateBtn');
+      document.getElementById('btnIcon').textContent = '⏳';
+      document.getElementById('btnText').textContent = 'מייצר תוכן...';
+      btn.disabled = true;
+      btn.classList.add('opacity-75');
+
+      setTimeout(() => {
+        const catLabel = cat ? ` בקטגוריית ${cat}` : '';
+        const features = [f1, f2, f3];
+
+        // --- Product Description ---
+        const descTemplates = [
+          `${name} הוא ${catLabel ? cat.toLowerCase() + ' ' : ''}מוצר מוביל שנועד להעניק לכם חוויה יוצאת דופן.\n\nבעולם שבו האיכות חשובה מתמיד, ${name} מציע לכם:\n• ${f1} — לביצועים שלא מתפשרים\n• ${f2} — לנוחות מרבית בכל מצב\n• ${f3} — לאמינות שתוכלו לסמוך עליה\n\nמושלם עבור כל מי שמחפש${catLabel ? ` פתרון ב${cat}` : ''} ברמה הגבוהה ביותר. ${name} מחבר בין עיצוב חכם לפונקציונליות מעולה — ומעניק לכם את הטוב ביותר משני העולמות.\n\nהגיע הזמן לשדרג. הגיע הזמן ל‑${name}.`,
+
+          `מציגים: ${name} — ${catLabel ? 'הבחירה המושלמת ב' + cat : 'הדור הבא'} שתמיד חלמתם עליה.\n\nמדוע ${name} שונה מכל השאר?\n\n✅ ${f1}\n✅ ${f2}\n✅ ${f3}\n\nמאחורי כל מוצר עומדת פילוסופיה ברורה: ללא פשרות על איכות, ללא ויתורים על חוויית המשתמש. ${name} נוצר עבור אנשים שיודעים מה הם רוצים.\n\nהצטרפו לאלפי לקוחות מרוצים — ותגלו מה אומרת מילה 'מצוין' באמת.`
+        ];
+        const desc = descTemplates[Math.floor(Math.random() * descTemplates.length)];
+
+        // --- SEO Meta Tags ---
+        const keywords = [name, f1, f2, f3, cat, 'מחיר', 'קנייה', 'מומלץ', 'איכות'].filter(Boolean).join(', ');
+        const metaDesc = `${name} — ${f1}, ${f2} ו-${f3}. ${cat ? 'מוצר מוביל ב' + cat + '.' : ''} גלו את ההבדל האמיתי.`;
+        const seo = `<!-- תגי SEO מומלצים -->
+<title>${name} | ${cat || 'מוצר פרמיום'} — הבחירה הטובה ביותר</title>
+
+<meta name="description" content="${metaDesc}" />
+
+<meta name="keywords" content="${keywords}" />
+
+<!-- Open Graph (לשיתוף ברשתות חברתיות) -->
+<meta property="og:title" content="${name} — ${cat || 'מוצר מוביל'}" />
+<meta property="og:description" content="${metaDesc}" />
+<meta property="og:type" content="product" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${name}" />
+<meta name="twitter:description" content="${metaDesc}" />`;
+
+        // --- Social Media ---
+        const emojis = ['🔥', '💥', '✨', '🚀', '⚡'];
+        const em = emojis[Math.floor(Math.random() * emojis.length)];
+        const socialTemplates = [
+          `${em} הכירו את ${name}! ${em}\n\nמה שתמיד חיפשתם — עכשיו כאן:\n\n💡 ${f1}\n⚡ ${f2}\n🛡️ ${f3}\n\n${cat ? `הטוב ביותר ב${cat}, בלי ויתורים.` : 'פשוט הטוב ביותר, בלי ויתורים.'}\n\n👉 לינק בביו\n\n#${name.replace(/\s+/g,'')} ${cat ? '#' + cat.replace(/\s+/g,'') : ''} #קנייה_חכמה #מוצרים_מומלצים #ישראל`,
+
+          `לא כל המוצרים נוצרו שווים. ${name} הוא ההוכחה לכך. ✨\n\n3 סיבות שכולם מדברים עליו:\n1️⃣ ${f1}\n2️⃣ ${f2}\n3️⃣ ${f3}\n\n${cat ? `אם אתם מחפשים ${cat} ברמה אחרת — הגעתם למקום הנכון.` : 'הגעתם למקום הנכון.'} 🎯\n\n💬 שתפו עם מי שחייב לדעת!\n\n#${name.replace(/\s+/g,'')} #חדש #מומלץ #שיווק_דיגיטלי`
+        ];
+        const social = socialTemplates[Math.floor(Math.random() * socialTemplates.length)];
+
+        // Render outputs
+        document.getElementById('descOutput').textContent = desc;
+        document.getElementById('seoOutput').textContent = seo;
+        document.getElementById('socialOutput').textContent = social;
+
+        document.getElementById('outputArea').classList.remove('hidden');
+        document.getElementById('outputArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Restore button
+        document.getElementById('btnIcon').textContent = '✅';
+        document.getElementById('btnText').textContent = 'התוכן נוצר!';
+        btn.disabled = false;
+        btn.classList.remove('opacity-75');
+        setTimeout(() => {
+          document.getElementById('btnIcon').textContent = '⚡';
+          document.getElementById('btnText').textContent = 'צור תוכן שיווקי';
+        }, 2500);
+      }, 900);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorMsg');
+      el.textContent = '⚠️ ' + msg;
+      el.classList.remove('hidden');
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        // brief visual feedback handled by :active CSS
+      });
+    }
+
+    function resetForm() {
+      ['productName','feature1','feature2','feature3'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('category').value = '';
+      document.getElementById('outputArea').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Allow Enter key to trigger generation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && document.getElementById('generateBtn') && !document.getElementById('generateBtn').disabled) {
+        generateContent();
+      }
+    });
+  </script>
+</body>
+</html>
